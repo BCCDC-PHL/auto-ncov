@@ -178,6 +178,8 @@ def analyze_run(config: dict[str, object], run: dict[str, object]) -> None:
 
         elif pipeline['pipeline_name'] == 'BCCDC-PHL/ncov-tools-nf':
             # We don't include the '-nf' in the ncov-tools output dir
+            # Handle ncov-tools-nf specific schema to retrieve minor verison (ex v1.9.2.1)
+            pipeline_minor_version = '.'.join(pipeline['pipeline_version'].split('.')[:2])
             analysis_output_dir_name = '-'.join([pipeline_short_name.removesuffix('-nf'), pipeline_minor_version, 'output'])
             artic_minor_version = ""
             for dependency in pipeline['dependencies']:
